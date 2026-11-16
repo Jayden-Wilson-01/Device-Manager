@@ -23,12 +23,16 @@ class MainActivity : ComponentActivity() {
         setContent {
             val navController = rememberNavController()
 
-            NavHost(navController = navController, startDestination = "inventoryScreen")
+            NavHost(navController = navController, startDestination = "addDeviceScreen")
             {
-
                 composable("inventoryScreen")
                 {
                     inventoryScreen(navController)
+                }
+
+                composable("addDeviceScreen")
+                {
+                    addDeviceScreen(navController)
                 }
             }
         }
