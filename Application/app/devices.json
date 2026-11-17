@@ -1,0 +1,23 @@
+[
+  {
+    "id": "ID-001",
+    "name": "Lenovo ThinkPad T14",
+    "type": "Laptop",
+    "condition": "Bad",
+    "notes": "Battery issues"
+  },
+  {
+    "id": "ID-002",
+    "name": "Samsung Galaxy S23",
+    "type": "Phone",
+    "condition": "Excellent",
+    "notes": "Screen protector applied"
+  },
+  {
+    "id": "ID-003",
+    "name": "HP LaserJet Pro",
+    "type": "Printer",
+    "condition": "Critical",
+    "notes": "Paper jam sensor broken"
+  }
+]

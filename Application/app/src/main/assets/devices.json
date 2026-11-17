@@ -1,0 +1,42 @@
+[
+  {
+    "id": "ID-001",
+    "name": "Lenovo ThinkPad T14",
+    "type": "Laptop",
+    "overallCondition": "Critical",
+    "cosmeticCondition": "Scratches",
+    "malfunction": "Battery"
+  },
+  {
+    "id": "ID-002",
+    "name": "Samsung Galaxy S23",
+    "type": "Phone",
+    "overallCondition": "Excellent",
+    "cosmeticCondition": "None",
+    "malfunction": "None"
+  },
+  {
+    "id": "ID-003",
+    "name": "HP LaserJet Pro",
+    "type": "Printer",
+    "overallCondition": "Fair",
+    "cosmeticCondition": "Dents",
+    "malfunction": "Power"
+  },
+  {
+    "id": "ID-004",
+    "name": "Iphone 18 pro Max",
+    "type": "Phone",
+    "overallCondition": "New",
+    "cosmeticCondition": "None",
+    "malfunction": "None"
+  },
+  {
+    "id": "ID-005",
+    "name": "HP Envy Laptop",
+    "type": "Laptop",
+    "overallCondition": "Bad",
+    "cosmeticCondition": "Dents",
+    "malfunction": "Power"
+  }
+]

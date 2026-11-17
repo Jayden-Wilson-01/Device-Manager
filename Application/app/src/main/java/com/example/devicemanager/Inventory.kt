@@ -1,8 +1,5 @@
 package com.example.devicemanager
 
-import android.bluetooth.BluetoothClass
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
@@ -10,33 +7,27 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.wrapContentSize
-import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.Badge
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.FilledTonalButton
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.blur
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.keepScreenOn
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.navigation.NavController
+import com.example.devicemanager.Models.Device
+import androidx.compose.foundation.lazy.items
 
 @Composable
-fun inventoryScreen(navController: NavController, modifier : Modifier = Modifier)
+fun inventoryScreen(devices: List<Device>, onNavigateToAddDevice: () -> Unit, modifier : Modifier = Modifier)
 {
     //Colum for entire screen
     Column(modifier = Modifier
@@ -51,7 +42,7 @@ fun inventoryScreen(navController: NavController, modifier : Modifier = Modifier
             verticalAlignment = Alignment.CenterVertically)
         {
             Text(text = "Inventory", fontSize = 48.sp)
-            Button(onClick = {TODO()}, ) {Text("+ Add Device")}
+            Button(onClick = {onNavigateToAddDevice()}, ) {Text("+ Add Device")}
         }
 
         //Search box
@@ -84,13 +75,17 @@ fun inventoryScreen(navController: NavController, modifier : Modifier = Modifier
 
             //Todo: this is to be a lazy column
             //List of the devices
-            Column(modifier = modifier
+            LazyColumn(modifier = modifier
                 .fillMaxWidth(),
                 verticalArrangement = Arrangement.spacedBy(12.dp))
             {
-                DeviceCard(modifier = modifier)
-                DeviceCard(modifier = modifier)
-                DeviceCard(modifier = modifier)
+                items(
+                    items = devices,
+                    key = { device -> device.id }
+                )
+                {
+                    device -> DeviceCard(device = device)
+                }
             }
         }
 
@@ -100,7 +95,7 @@ fun inventoryScreen(navController: NavController, modifier : Modifier = Modifier
 }
 
 @Composable
-fun DeviceCard(modifier: Modifier = Modifier)
+fun DeviceCard(device: Device, modifier: Modifier = Modifier)
 {
     Card(onClick = {})
     {
@@ -115,17 +110,64 @@ fun DeviceCard(modifier: Modifier = Modifier)
             //Column for the text details of the device
             Column(verticalArrangement = Arrangement.spacedBy(10.dp))
             {
-                Badge { Text("Bad") }
+                if(device.overallCondition == "Critical" || device.overallCondition == "Bad")
+                {
+                    Badge(
+                        containerColor = Color.Red,
+                        contentColor = Color.White
+                    ) {
+                        Text(text = device.overallCondition)
+                    }
+                }
 
-                Text("Lenovo ThinkPad T14", fontWeight = FontWeight.Bold)
+                else if(device.overallCondition == "Fair")
+                {
+                    Badge(
+                        containerColor = Color.Yellow,
+                        contentColor = Color.Black
+                    ) {
+                        Text(text = device.overallCondition)
+                    }
+                }
+
+                else if(device.overallCondition == "Excellent" || device.overallCondition == "Good")
+                {
+                    Badge(
+                        containerColor = Color.Green,
+                        contentColor = Color.Black
+                    ) {
+                        Text(text = device.overallCondition)
+                    }
+                }
+
+                else if(device.overallCondition == "New")
+                {
+                    Badge(
+                        containerColor = Color.Blue,
+                        contentColor = Color.White
+                    ) {
+                        Text(text = device.overallCondition)
+                    }
+                }
+                else
+                {
+                    Badge(
+                        containerColor = Color.Gray,
+                        contentColor = Color.White
+                    ) {
+                        Text(text = device.overallCondition)
+                    }
+                }
+
+                Text(device.name, fontWeight = FontWeight.Bold)
 
                 Row()
                 {
-                    Text("ID-001")
+                    Text(device.id)
                     Text(" • ")
-                    Text("Laptop")
+                    Text(device.type)
                     Text(" • ")
-                    Text("Battery issues")
+                    Text(device.malfunction)
                 }
             }
 
