@@ -1,16 +1,19 @@
 package com.example.devicemanager
 
 import android.bluetooth.BluetoothClass
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeContentPadding
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.lazy.LazyColumn
@@ -22,11 +25,16 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.blur
@@ -65,34 +73,33 @@ fun addDeviceScreen(navController: NavController, modifier : Modifier = Modifier
             verticalArrangement = Arrangement.spacedBy(12.dp))
         {
 
+            //Header
             Column()
             {
                 Text("Device Information")
                 Text("Add hardware and record its condition. * Required fields")
             }
 
-            Column()
+
+            //Input fields
+            Column(modifier = Modifier, verticalArrangement = Arrangement.spacedBy(12.dp))
             {
                 //Device name
-                TextField(modifier = Modifier
+                OutlinedTextField(modifier = Modifier
                     .fillMaxWidth(),
                     state = rememberTextFieldState(),
                     label = { Text("Device name *") }
                 )
 
                 //Device id
-                TextField(modifier = Modifier
+                OutlinedTextField(modifier = Modifier
                     .fillMaxWidth(),
                     state = rememberTextFieldState(),
                     label = { Text("Device id *") }
                 )
 
-                //Device type
-                TextField(modifier = Modifier
-                    .fillMaxWidth(),
-                    state = rememberTextFieldState(),
-                    label = { Text("Device name *") }
-                )
+                var selectedDeviceType by rememberSaveable { mutableStateOf("Laptop") }
+                DeviceTypeRadioGroup(selectedOption = selectedDeviceType, onOptionSelected = {selectedDeviceType = it})
 
             }
         }
@@ -111,7 +118,7 @@ fun DeviceTypeRadioGroup(
     val deviceOptions = listOf("Laptop", "Phone", "Console", "Peripheral", "Printer", "Other")
 
     // selectableGroup() is critical for accessibility (TalkBack) to announce position in the list
-    Column(modifier = modifier.selectableGroup()) {
+    Column(modifier = modifier.selectableGroup().border(width = 1.dp, color = Color.Red)) {
         deviceOptions.forEach { text ->
             Row(
                 modifier = Modifier
