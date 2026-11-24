@@ -6,8 +6,6 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
-import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -23,6 +21,7 @@ class MainActivity : ComponentActivity() {
 
             val inventoryViewModel: InventoryViewModel = viewModel()
             val devices by inventoryViewModel.devices.collectAsState()
+            val errorMessage by inventoryViewModel.errorMessage.collectAsState()
 
             NavHost(navController = navController, startDestination = "inventoryScreen")
             {
@@ -30,14 +29,17 @@ class MainActivity : ComponentActivity() {
                 {
                     inventoryScreen(
                         devices = devices,
+                        errorMessage = errorMessage,
+                        onRetry = {inventoryViewModel.fetchDevices()},
                         onNavigateToAddDevice = { navController.navigate("addDeviceScreen") })
                 }
 
                 composable("addDeviceScreen")
                 {
                     addDeviceScreen(
-                        onAddDevice = {newDevice -> inventoryViewModel.addDevice(newDevice)},
-                        onNavigateBack = {navController.popBackStack()}
+                        onAddDevice = { newDevice -> inventoryViewModel.addDevice(newDevice)
+                        },
+                        onNavigateBack = { navController.popBackStack() }
                     )
                 }
             }

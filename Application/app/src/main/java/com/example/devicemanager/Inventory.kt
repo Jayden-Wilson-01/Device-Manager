@@ -8,7 +8,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.text.input.rememberTextFieldState
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Badge
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -17,6 +17,10 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -24,156 +28,160 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.devicemanager.Models.Device
-import androidx.compose.foundation.lazy.items
 
 @Composable
-fun inventoryScreen(devices: List<Device>, onNavigateToAddDevice: () -> Unit, modifier : Modifier = Modifier)
-{
-    //Colum for entire screen
-    Column(modifier = Modifier
-        .fillMaxSize()
-        .padding(24.dp, 42.dp, 24.dp, 24.dp),
-        verticalArrangement = Arrangement.spacedBy(32.dp))
-    {
-        //Header for page name and primary action
-        Row(modifier = Modifier
-            .fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically)
-        {
-            Text(text = "Inventory", fontSize = 48.sp)
-            Button(onClick = {onNavigateToAddDevice()}, ) {Text("+ Add Device")}
+fun inventoryScreen(
+    devices: List<Device>,
+    onNavigateToAddDevice: () -> Unit,
+    modifier: Modifier = Modifier,
+    onRetry: () -> Unit = {},
+    errorMessage: String? = null
+) {
+    var searchQuery by rememberSaveable { mutableStateOf("") }
+    var selectedFilter by rememberSaveable { mutableStateOf("All") }
+
+    val filteredDevices = devices.filter { device ->
+        val matchesSearch = searchQuery.isBlank() ||
+                device.name.contains(searchQuery, ignoreCase = true) ||
+                device.id.contains(searchQuery, ignoreCase = true) ||
+                device.type.contains(searchQuery, ignoreCase = true)
+
+        val matchesFilter = when (selectedFilter) {
+            "All" -> true
+            else -> device.overallCondition.equals(selectedFilter, ignoreCase = true)
         }
 
-        //Search box
-        TextField(modifier = Modifier
-            .fillMaxWidth(),
-            state = rememberTextFieldState(),
-            label = { Text("Search") }
+        matchesSearch && matchesFilter
+    }
+
+    // Column for entire screen
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .padding(24.dp, 42.dp, 24.dp, 24.dp),
+        verticalArrangement = Arrangement.spacedBy(24.dp)
+    ) {
+        // Header for page name and primary action
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(text = "Inventory", fontSize = 42.sp, fontWeight = FontWeight.Bold)
+            Button(onClick = { onNavigateToAddDevice() }) { Text("+ Add Device") }
+        }
+
+        // Search box
+        TextField(
+            modifier = Modifier.fillMaxWidth(),
+            value = searchQuery,
+            onValueChange = { searchQuery = it },
+            label = { Text("Search") },
+            singleLine = true
         )
 
-        //Filter buttons
-        FlowRow(modifier = Modifier
-            .fillMaxWidth(),
+        // Filter buttons
+        FlowRow(
+            modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp))
-        {
-            Button(onClick = {TODO()}, ) {Text("All")}
-            FilledTonalButton(onClick = {TODO()}, ) {Text("Critical")}
-            FilledTonalButton(onClick = {TODO()}, ) {Text("Bad")}
-            FilledTonalButton(onClick = {TODO()}, ) {Text("Good")}
-            FilledTonalButton(onClick = {TODO()}, ) {Text("Excellent")}
-        }
-
-        //Column for main content (List of devices)
-        Column(modifier = Modifier
-            .fillMaxWidth(),
-            verticalArrangement = Arrangement.spacedBy(12.dp))
-        {
-            //Column header
-            Text("All Devices", fontSize = 16.sp, fontWeight = FontWeight.Bold)
-
-            //Todo: this is to be a lazy column
-            //List of the devices
-            LazyColumn(modifier = modifier
-                .fillMaxWidth(),
-                verticalArrangement = Arrangement.spacedBy(12.dp))
-            {
-                items(
-                    items = devices,
-                    key = { device -> device.id }
-                )
-                {
-                    device -> DeviceCard(device = device)
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            val filterOptions = listOf("All", "Critical", "Bad", "Good", "Excellent")
+            filterOptions.forEach { filter ->
+                if (selectedFilter == filter) {
+                    Button(onClick = { selectedFilter = filter }) {
+                        Text(filter)
+                    }
+                } else {
+                    FilledTonalButton(onClick = { selectedFilter = filter }) {
+                        Text(filter)
+                    }
                 }
             }
         }
 
-        //Button isn't needed as there will be a lazy column where when the user scrolls more items are loaded
-        //Button(onClick = {}, modifier = modifier.fillMaxWidth()) {Text("Load More")}
+        if (errorMessage != null && devices.isEmpty()) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(text = errorMessage, color = Color.Red, modifier = Modifier.weight(1f))
+                Button(onClick = onRetry) { Text("Retry") }
+            }
+        }
+
+        // Column for main content (List of devices)
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .weight(1f),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            // Column header
+            Text("All Devices (${filteredDevices.size})", fontSize = 16.sp, fontWeight = FontWeight.Bold)
+
+            // List of the devices
+            LazyColumn(
+                modifier = Modifier.fillMaxSize(),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                items(
+                    items = filteredDevices,
+                    key = { device -> device.id.ifEmpty { device.hashCode().toString() } }
+                ) { device ->
+                    DeviceCard(device = device)
+                }
+            }
+        }
     }
 }
 
 @Composable
-fun DeviceCard(device: Device, modifier: Modifier = Modifier)
-{
-    Card(onClick = {})
-    {
+fun DeviceCard(device: Device, modifier: Modifier = Modifier) {
+    Card(onClick = {}) {
         Row(
             modifier = modifier
                 .fillMaxWidth()
                 .padding(24.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
-        )
-        {
-            //Column for the text details of the device
-            Column(verticalArrangement = Arrangement.spacedBy(10.dp))
-            {
-                if(device.overallCondition == "Critical" || device.overallCondition == "Bad")
-                {
-                    Badge(
-                        containerColor = Color.Red,
-                        contentColor = Color.White
-                    ) {
-                        Text(text = device.overallCondition)
-                    }
+        ) {
+            // Column for the text details of the device
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                val badgeColor = when (device.overallCondition) {
+                    "Critical", "Bad" -> Color.Red
+                    "Fair" -> Color.Yellow
+                    "Excellent", "Good" -> Color.Green
+                    "New" -> Color.Blue
+                    else -> Color.Gray
                 }
+                val textColor = if (device.overallCondition == "Fair" || device.overallCondition == "Excellent" || device.overallCondition == "Good") Color.Black else Color.White
 
-                else if(device.overallCondition == "Fair")
-                {
-                    Badge(
-                        containerColor = Color.Yellow,
-                        contentColor = Color.Black
-                    ) {
-                        Text(text = device.overallCondition)
-                    }
-                }
-
-                else if(device.overallCondition == "Excellent" || device.overallCondition == "Good")
-                {
-                    Badge(
-                        containerColor = Color.Green,
-                        contentColor = Color.Black
-                    ) {
-                        Text(text = device.overallCondition)
-                    }
-                }
-
-                else if(device.overallCondition == "New")
-                {
-                    Badge(
-                        containerColor = Color.Blue,
-                        contentColor = Color.White
-                    ) {
-                        Text(text = device.overallCondition)
-                    }
-                }
-                else
-                {
-                    Badge(
-                        containerColor = Color.Gray,
-                        contentColor = Color.White
-                    ) {
-                        Text(text = device.overallCondition)
-                    }
+                Badge(
+                    containerColor = badgeColor,
+                    contentColor = textColor
+                ) {
+                    Text(text = device.overallCondition.ifEmpty { "Unknown" })
                 }
 
                 Text(device.name, fontWeight = FontWeight.Bold)
 
-                Row()
-                {
+                Row {
                     Text(device.id)
-                    Text(" • ")
-                    Text(device.type)
-                    Text(" • ")
-                    Text(device.malfunction)
+                    if (device.type.isNotEmpty()) {
+                        Text(" • ")
+                        Text(device.type)
+                    }
+                    if (device.malfunction.isNotEmpty()) {
+                        Text(" • ")
+                        Text(device.malfunction)
+                    }
                 }
             }
 
-            Row()
-            {
-                TextButton(onClick = { TODO() }) { Text(">") }
+            Row {
+                TextButton(onClick = { }) { Text(">") }
             }
         }
     }

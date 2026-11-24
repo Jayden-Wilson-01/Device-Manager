@@ -1,23 +1,26 @@
 [
   {
     "id": "ID-001",
-    "name": "Lenovo ThinkPad T14",
-    "type": "Laptop",
-    "condition": "Bad",
-    "notes": "Battery issues"
+    "name": "Iphone 18 ProMax",
+    "type": "Phone",
+    "overallCondition": "New",
+    "cosmeticCondition": "None",
+    "malfunction": "None"
   },
   {
     "id": "ID-002",
     "name": "Samsung Galaxy S23",
     "type": "Phone",
-    "condition": "Excellent",
-    "notes": "Screen protector applied"
+    "overallCondition": "Excellent",
+    "cosmeticCondition": "Scratches",
+    "malfunction": "Battery"
   },
   {
     "id": "ID-003",
-    "name": "HP LaserJet Pro",
-    "type": "Printer",
-    "condition": "Critical",
-    "notes": "Paper jam sensor broken"
+    "name": "Playstation 5",
+    "type": "Console",
+    "overallCondition": "Bad",
+    "cosmeticCondition": "Dents",
+    "malfunction": "Power"
   }
 ]

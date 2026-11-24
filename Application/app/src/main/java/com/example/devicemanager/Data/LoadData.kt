@@ -46,19 +46,23 @@ object DeviceStorage {
 
     private fun parseJsonToDevices(jsonString: String): List<Device> {
         val list = mutableListOf<Device>()
-        val jsonArray = JSONArray(jsonString)
-        for (i in 0 until jsonArray.length()) {
-            val item = jsonArray.getJSONObject(i)
-            list.add(
-                Device(
-                    id = item.getString("id"),
-                    name = item.getString("name"),
-                    type = item.getString("type"),
-                    overallCondition = item.optString("overallCondition", "Good"),
-                    cosmeticCondition = item.optString("cosmeticCondition", ""),
-                    malfunction = item.optString("malfunction", "")
+        try {
+            val jsonArray = JSONArray(jsonString)
+            for (i in 0 until jsonArray.length()) {
+                val item = jsonArray.getJSONObject(i)
+                list.add(
+                    Device(
+                        id = item.optString("id", ""),
+                        name = item.optString("name", ""),
+                        type = item.optString("type", ""),
+                        overallCondition = item.optString("overallCondition", "Good"),
+                        cosmeticCondition = item.optString("cosmeticCondition", ""),
+                        malfunction = item.optString("malfunction", "")
+                    )
                 )
-            )
+            }
+        } catch (e: Exception) {
+            e.printStackTrace()
         }
         return list
     }
