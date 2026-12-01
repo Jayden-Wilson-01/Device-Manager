@@ -54,6 +54,9 @@ class MainActivity : ComponentActivity() {
                     selectedDevice?.let { device ->
                         viewDeviceScreen(
                             device = device,
+                            onDeleteDevice = { deviceToDelete ->
+                                inventoryViewModel.deleteDevice(deviceToDelete)
+                            },
                             onNavigateBack = { navController.popBackStack() }
                         )
                     }

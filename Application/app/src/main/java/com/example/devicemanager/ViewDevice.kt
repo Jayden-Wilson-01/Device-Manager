@@ -53,7 +53,12 @@ import androidx.compose.ui.unit.sp
 import com.example.devicemanager.Models.Device
 
 @Composable
-fun viewDeviceScreen(device: Device, onNavigateBack: () -> Unit, modifier : Modifier = Modifier)
+fun viewDeviceScreen(
+    device: Device,
+    onDeleteDevice: (Device) -> Unit = {},
+    onNavigateBack: () -> Unit,
+    modifier: Modifier = Modifier
+)
 {
     //Colum for entire screen
     Column(modifier = Modifier
@@ -104,7 +109,7 @@ fun viewDeviceScreen(device: Device, onNavigateBack: () -> Unit, modifier : Modi
             .fillMaxWidth(),
             verticalArrangement = Arrangement.spacedBy(12.dp))
         {
-            Text("Overall Condition", fontWeight = FontWeight.Bold, fontSize = 24.sp)
+            Text("Device Condition", fontWeight = FontWeight.Bold, fontSize = 24.sp)
 
             Row(modifier = Modifier, horizontalArrangement = Arrangement.spacedBy(8.dp))
             {
@@ -125,11 +130,12 @@ fun viewDeviceScreen(device: Device, onNavigateBack: () -> Unit, modifier : Modi
                 Text(device.malfunction)
             }
         }
-
-        Column(modifier = Modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Column(modifier = Modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedButton(
                 modifier = modifier.fillMaxWidth(),
-                onClick = { onNavigateBack() },
+                onClick = {
+                    onDeleteDevice(device)
+                    onNavigateBack() },
             ) { Text("Delete") }
             FilledTonalButton(
                 modifier = modifier.fillMaxWidth(),
