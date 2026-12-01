@@ -47,6 +47,7 @@ object DeviceStorage {
         internalFile.writeText(jsonArray.toString(2))
     }
 
+    // Parses a JSON string into a List<Device>
     private fun parseJsonToDevices(jsonString: String): List<Device> {
         val list = mutableListOf<Device>()
         try {

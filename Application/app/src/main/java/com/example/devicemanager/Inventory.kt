@@ -38,15 +38,18 @@ fun inventoryScreen(
     onRetry: () -> Unit = {},
     errorMessage: String? = null
 ) {
+    // Properties for the screen
     var searchQuery by rememberSaveable { mutableStateOf("") }
     var selectedFilter by rememberSaveable { mutableStateOf("All") }
 
+    // Filter the devices based on the search query and selected filter
     val filteredDevices = devices.filter { device ->
         val matchesSearch = searchQuery.isBlank() ||
                 device.name.contains(searchQuery, ignoreCase = true) ||
                 device.id.contains(searchQuery, ignoreCase = true) ||
                 device.type.contains(searchQuery, ignoreCase = true)
 
+        // Filter based on the selected condition
         val matchesFilter = when (selectedFilter) {
             "All" -> true
             else -> device.overallCondition.equals(selectedFilter, ignoreCase = true)
@@ -101,6 +104,7 @@ fun inventoryScreen(
             }
         }
 
+        // Error message and retry button
         if (errorMessage != null && devices.isEmpty()) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -166,6 +170,7 @@ fun DeviceCard(
                 }
                 val textColor = if (device.overallCondition == "Fair" || device.overallCondition == "Excellent" || device.overallCondition == "Good") Color.Black else Color.White
 
+                // Display the overall condition as a badge
                 Badge(
                     containerColor = badgeColor,
                     contentColor = textColor
@@ -175,6 +180,7 @@ fun DeviceCard(
 
                 Text(device.name, fontWeight = FontWeight.Bold)
 
+                // Display the device ID and type if available
                 Row {
                     Text(device.id)
                     if (device.type.isNotEmpty()) {

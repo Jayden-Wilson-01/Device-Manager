@@ -14,6 +14,7 @@ import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.decodeFromJsonElement
 
+
 class InventoryViewModel(application: Application) : AndroidViewModel(application) {
 
     private val api = FirebaseApiService.create()
@@ -50,6 +51,7 @@ class InventoryViewModel(application: Application) : AndroidViewModel(applicatio
         }
     }
 
+    // Fetch devices from remote database
     fun fetchDevices() {
         viewModelScope.launch {
             _isLoading.value = true
@@ -61,6 +63,8 @@ class InventoryViewModel(application: Application) : AndroidViewModel(applicatio
                 _devices.value = localDevices
             }
 
+            // Fetch devices from remote database, with json error handling
+            //AI generated>>
             try {
                 val jsonElement = api.getDevicesJson()
                 val remoteList = mutableListOf<Device>()
@@ -86,6 +90,7 @@ class InventoryViewModel(application: Application) : AndroidViewModel(applicatio
                     }
                 }
 
+
                 // When network request succeeds, update UI state and sync to local storage
                 _isOffline.value = false
                 _devices.value = remoteList
@@ -105,9 +110,13 @@ class InventoryViewModel(application: Application) : AndroidViewModel(applicatio
             } finally {
                 _isLoading.value = false
             }
+
+            //AI generated<<
         }
     }
 
+    // Add new device to remote database
+    //AI generated>>
     fun addDevice(newDevice: Device) {
         viewModelScope.launch {
             _isLoading.value = true
@@ -131,7 +140,10 @@ class InventoryViewModel(application: Application) : AndroidViewModel(applicatio
             }
         }
     }
+    //AI generated<<
 
+    // Delete device from remote database
+    //AI generated>>
     fun deleteDevice(deviceToDelete: Device) {
         viewModelScope.launch {
             _isLoading.value = true
@@ -198,7 +210,9 @@ class InventoryViewModel(application: Application) : AndroidViewModel(applicatio
             }
         }
     }
+    //AI generated<<
 
+    //AI generated>>
     fun syncData() {
         viewModelScope.launch {
             _isLoading.value = true
@@ -215,4 +229,5 @@ class InventoryViewModel(application: Application) : AndroidViewModel(applicatio
             }
         }
     }
+    //AI generated<<
 }

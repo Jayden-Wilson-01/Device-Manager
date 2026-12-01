@@ -2,6 +2,7 @@ package com.example.devicemanager.Models
 
 import kotlinx.serialization.Serializable
 
+//Class for the device
 @Serializable
 data class Device(
     val id: String = "",

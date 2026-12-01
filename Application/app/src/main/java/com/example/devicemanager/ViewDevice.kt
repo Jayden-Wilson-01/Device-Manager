@@ -52,6 +52,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.devicemanager.Models.Device
 
+//Properties for the screen
 @Composable
 fun viewDeviceScreen(
     device: Device,
@@ -130,6 +131,8 @@ fun viewDeviceScreen(
                 Text(device.malfunction)
             }
         }
+
+        //delete and cancel buttons for additional functionality
         Column(modifier = Modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedButton(
                 modifier = modifier.fillMaxWidth(),

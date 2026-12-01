@@ -145,6 +145,7 @@ fun addDeviceScreen(onAddDevice: (Device) -> Unit, onNavigateBack: () -> Unit, m
                 MalfunctionsRadioGroup(selectedOption = selectedMalfunction, onOptionSelected = {selectedMalfunction = it})
             }
 
+            //Add device button
             Button(
                 modifier = modifier.fillMaxWidth(),
                 onClick =
@@ -152,6 +153,7 @@ fun addDeviceScreen(onAddDevice: (Device) -> Unit, onNavigateBack: () -> Unit, m
                         val name = nameState.text.toString().trim()
                         val id = idState.text.toString().trim();
 
+                        //new device containing the inputted fields
                         val newDevice = Device(
                             id = id,
                             name = name,
@@ -161,13 +163,16 @@ fun addDeviceScreen(onAddDevice: (Device) -> Unit, onNavigateBack: () -> Unit, m
                             malfunction = selectedMalfunction
                         )
 
+                        //Add device to inventory
                         onAddDevice(newDevice)
 
+                        //Navigate back to inventory
                         onNavigateBack()
                     },
 
                 ) {Text("Add Device")}
 
+            //Cancel button
             FilledTonalButton(modifier = modifier.fillMaxWidth(),onClick = {onNavigateBack()}, ) {Text("Cancel")}
         }
 
