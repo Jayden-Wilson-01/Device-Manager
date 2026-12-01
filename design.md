@@ -24,7 +24,8 @@ The app is an all in one hardware tracking app that monitors the health, cosmeti
 *   **In app diagnosis** - No diagnosis that requires hardware and tools
 # UI/UX & View Layer
 ## Wireframes
-![](https://t1500510000004110.p.clickup-attachments.com/t1500510000004110/b87ab0be-8cff-45d8-b9dd-c175359ae87f/image.png)
+<img src="https://github.com/Jayden-Wilson-01/Device-Manager/blob/main/Screenshots/Wireframes.png" />
+
 ## Orientation
 I’m choosing a vertical layout as most mobile apps use vertical layouts rather than a horizontal ones and as it brings the following UX benefits: 
 *   Better ergonomics (Thumb Zone)
@@ -42,39 +43,42 @@ As of 01/12/2026 a edit device screen hasn't been added to the app due to time c
 2. Device details screen
 3. Add device screen
 4. Delete device screen
-![](https://t1500510000004110.p.clickup-attachments.com/t1500510000004110/62107c0d-1955-4a2d-a9ba-f0c12908520e/image.png)
+<img src="https://github.com/Jayden-Wilson-01/Device-Manager/blob/main/Screenshots/Flow.png" />
+
 ## Compose UI Structure
-### **Overview**
+### Overview
 The app will be using the following components:
 *   Text
 *   Button
 *   TopBar
 *   Column (Stacked content that has a small number of items)
 *   LazyColumn (Stacked content that has (n) number of items)
+*   Row
 *   NavigationBar
 *   TextField
-*   Spinner
 *   Checkbox
 *   CustomCard (Containing data like text, buttons, etc)
-### **High level structure**
+### High level structure
 All pages follow this form of structure
 1. TopBar
 2. App Contents
 3. Navigation Bar
-### **Visuals**
-Here are visual wireframes, showing where components are used in the app. For a better look you can view [Figma](https://www.figma.com/design/pYPzFNHgUjdyXRTMHCkfR2/App-Wireframes?node-id=0-1&t=kYcpVoZBfun5Fdj4-1) or Github.![](https://t1500510000004110.p.clickup-attachments.com/t1500510000004110/2acb97e9-9fed-4c1f-8b2b-a63d1b871222/image.png)
+### Visuals
+Here are visual wireframes, showing where components are used in the app. For a better look you can view [Figma](https://www.figma.com/design/pYPzFNHgUjdyXRTMHCkfR2/App-Wireframes?node-id=0-1&t=kYcpVoZBfun5Fdj4-1) or Github.
+<img src="https://github.com/Jayden-Wilson-01/Device-Manager/blob/main/Screenshots/Structure.png" />
+
 ## State Hoisting (AI Generated)
 State Hoisting is an architectural design pattern where a state variable is moved (hoisted) from a lower-level composable up to its parent to make the UI component stateless and reusable. (Google Gemini, 2026)
 # MVVM Architecture & State Management
 ## MVVM & State
-My app will use a MVVM pattern, and will use ViewModels to manage UI state through the additonal use of StateFlow and MutableStateFlow to manage the switching of screens reactively and ViewModel will be used to prevent data loss.
+My app will use a MVVM pattern, to manage UI state through the additonal use of StateFlow and MutableStateFlow to manage the switching of screens reactively and ViewModel will be used to prevent data loss.
 ## Unidirectional Data Flow
 A Unidirectional Data Flow will be used in the app. Composable functions will read immutable state values exposed by the ViewModel. (e.g clicking a button) which triggers a lambda or event upwards to the ViewModel, like how state hoisting works.
 ## Data Layer & Repository
-The app will use a repository (source of truth) which will gather data from local storage (Room) and remote data from an external online database via REST API (fetching JSON data from a backend server). This ensures data is separate from the UI and provides the ability to include offline capabilities.
+The app will use a repository which will gather data from local storage and remote data from an external online database via REST API. This ensures data is separate from the UI and provides the ability to include offline capabilities.
 ## Room Entity & JSON
-Local data is handled by using Room JSON entities via the @entity annotation. MongoDB will be used where the app receives JSON from mongoDB via REST API and through HTTP.
-# **Navigation & Resilience**
+Local data is handled by using Room JSON entities via the @entity annotation. Firebase Databases will be used where the app receives JSON from Firebase Databases via REST API and through HTTP.
+# Navigation & Resilience
 The app will use Jetpack Navigation Compose to manage the navigation between the overview and other additional screens. Routes are defined by passing entity identifiers as navigation arguments to destination composables.
 The app handles errors gracefully by incorporating try-catch blocks around HTTP requests, REST API and other error prone functions. The app will also incorporate UI error messages for better UX.
 # References
