@@ -1,4 +1,4 @@
-package com.example.devicemanager.ViewModels
+package com.example.devicemanager.viewModels
 
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
@@ -20,7 +20,6 @@ class InventoryViewModel(application: Application) : AndroidViewModel(applicatio
     val devices: StateFlow<List<Device>> = _devices.asStateFlow()
 
     private val _isLoading = MutableStateFlow(false)
-    val isLoading: StateFlow<Boolean> = _isLoading.asStateFlow()
 
     private val _errorMessage = MutableStateFlow<String?>(null)
     val errorMessage: StateFlow<String?> = _errorMessage.asStateFlow()
@@ -48,7 +47,7 @@ class InventoryViewModel(application: Application) : AndroidViewModel(applicatio
             }
 
             try {
-                val response = api.getDevices()?.filterNotNull()
+                val response = api.getDevices()
                 if (!response.isNullOrEmpty()) {
                     _devices.value = response
                     DeviceStorage.saveDevices(getApplication(), response)

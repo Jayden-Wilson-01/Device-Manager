@@ -187,10 +187,6 @@ fun DeviceCard(
                     }
                 }
             }
-
-            Row {
-                TextButton(onClick = onClick) { Text(">") }
-            }
         }
     }
 }

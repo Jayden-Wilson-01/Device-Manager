@@ -77,18 +77,64 @@ fun viewDeviceScreen(device: Device, onNavigateBack: () -> Unit, modifier : Modi
             .fillMaxWidth(),
             verticalArrangement = Arrangement.spacedBy(12.dp))
         {
-            Text("Device Information", fontWeight = FontWeight.Bold)
-            Text("Name: " + device.name)
-            Text("ID: " + device.id)
-            Text("Type: " + device.type)
+            Text("Device Information", fontWeight = FontWeight.Bold, fontSize = 24.sp)
 
-            Text("Condition Issues", fontWeight = FontWeight.Bold)
-            Text("Overall Condition: " + device.overallCondition)
-            Text("Cosmetic Condition: " + device.cosmeticCondition)
-            Text("Malfunctions: " + device.malfunction)
+            Row(modifier = Modifier, horizontalArrangement = Arrangement.spacedBy(8.dp))
+            {
+                Text("Name:", fontWeight = FontWeight.Bold)
+                Text(device.name)
+            }
+
+
+            Row(modifier = Modifier, horizontalArrangement = Arrangement.spacedBy(8.dp))
+            {
+                Text("Id:", fontWeight = FontWeight.Bold)
+                Text(device.id)
+            }
+
+            Row(modifier = Modifier, horizontalArrangement = Arrangement.spacedBy(8.dp))
+            {
+                Text("Type:", fontWeight = FontWeight.Bold)
+                Text(device.type)
+            }
         }
 
-            FilledTonalButton(modifier = modifier.fillMaxWidth(),onClick = {onNavigateBack()}, ) {Text("Cancel")
+        //Column for device condition
+        Column(modifier = Modifier
+            .fillMaxWidth(),
+            verticalArrangement = Arrangement.spacedBy(12.dp))
+        {
+            Text("Overall Condition", fontWeight = FontWeight.Bold, fontSize = 24.sp)
+
+            Row(modifier = Modifier, horizontalArrangement = Arrangement.spacedBy(8.dp))
+            {
+                Text("Overall:", fontWeight = FontWeight.Bold)
+                Text(device.overallCondition)
+            }
+
+
+            Row(modifier = Modifier, horizontalArrangement = Arrangement.spacedBy(8.dp))
+            {
+                Text("Cosmetic:", fontWeight = FontWeight.Bold)
+                Text(device.cosmeticCondition)
+            }
+
+            Row(modifier = Modifier, horizontalArrangement = Arrangement.spacedBy(8.dp))
+            {
+                Text("Malfunction:", fontWeight = FontWeight.Bold)
+                Text(device.malfunction)
+            }
+        }
+
+        Column(modifier = Modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            OutlinedButton(
+                modifier = modifier.fillMaxWidth(),
+                onClick = { onNavigateBack() },
+            ) { Text("Delete") }
+            FilledTonalButton(
+                modifier = modifier.fillMaxWidth(),
+                onClick = { onNavigateBack() },
+            ) { Text("Cancel") }
         }
     }
 }
