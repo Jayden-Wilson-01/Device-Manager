@@ -1,5 +1,4 @@
 # AI Usage
-
 I acknowledge use of \[Google Gemini\] from \[[https://gemini.google.com](https://gemini.google.com/app?pli=1)\] to help me complete my assessment in the following ways:
 *   Used to help structure report and what to include
 *   Used to generate State Hoisting statement in a way i could understand which was added to the report
