@@ -11,6 +11,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
+//AI Generated
 class InventoryViewModel(application: Application) : AndroidViewModel(application) {
 
     private val api = FirebaseApiService.create()
@@ -23,6 +24,13 @@ class InventoryViewModel(application: Application) : AndroidViewModel(applicatio
 
     private val _errorMessage = MutableStateFlow<String?>(null)
     val errorMessage: StateFlow<String?> = _errorMessage.asStateFlow()
+
+    private val _selectedDevice = MutableStateFlow<Device?>(null)
+    val selectedDevice: StateFlow<Device?> = _selectedDevice.asStateFlow()
+
+    fun selectDevice(device: Device) {
+        _selectedDevice.value = device
+    }
 
     init {
         fetchDevices()
@@ -66,7 +74,6 @@ class InventoryViewModel(application: Application) : AndroidViewModel(applicatio
                 val nextIndex = _devices.value.size - 1
                 api.addDeviceAtIndex(index = nextIndex, device = newDevice)
             } catch (_: Exception) {
-                // Device is saved locally even if Firebase sync fails
             }
         }
     }

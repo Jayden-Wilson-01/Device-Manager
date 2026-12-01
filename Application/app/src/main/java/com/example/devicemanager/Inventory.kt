@@ -33,6 +33,7 @@ import com.example.devicemanager.Models.Device
 fun inventoryScreen(
     devices: List<Device>,
     onNavigateToAddDevice: () -> Unit,
+    onDeviceClick: (Device) -> Unit = {},
     modifier: Modifier = Modifier,
     onRetry: () -> Unit = {},
     errorMessage: String? = null
@@ -130,7 +131,10 @@ fun inventoryScreen(
                     items = filteredDevices,
                     key = { device -> device.id.ifEmpty { device.hashCode().toString() } }
                 ) { device ->
-                    DeviceCard(device = device)
+                    DeviceCard(
+                        device = device,
+                        onClick = { onDeviceClick(device) }
+                    )
                 }
             }
         }
@@ -138,8 +142,12 @@ fun inventoryScreen(
 }
 
 @Composable
-fun DeviceCard(device: Device, modifier: Modifier = Modifier) {
-    Card(onClick = {}) {
+fun DeviceCard(
+    device: Device,
+    onClick: () -> Unit = {},
+    modifier: Modifier = Modifier
+) {
+    Card(onClick = onClick) {
         Row(
             modifier = modifier
                 .fillMaxWidth()
@@ -181,7 +189,7 @@ fun DeviceCard(device: Device, modifier: Modifier = Modifier) {
             }
 
             Row {
-                TextButton(onClick = { }) { Text(">") }
+                TextButton(onClick = onClick) { Text(">") }
             }
         }
     }

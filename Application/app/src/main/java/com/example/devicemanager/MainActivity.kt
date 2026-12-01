@@ -22,6 +22,7 @@ class MainActivity : ComponentActivity() {
             val inventoryViewModel: InventoryViewModel = viewModel()
             val devices by inventoryViewModel.devices.collectAsState()
             val errorMessage by inventoryViewModel.errorMessage.collectAsState()
+            val selectedDevice by inventoryViewModel.selectedDevice.collectAsState()
 
             NavHost(navController = navController, startDestination = "inventoryScreen")
             {
@@ -30,8 +31,13 @@ class MainActivity : ComponentActivity() {
                     inventoryScreen(
                         devices = devices,
                         errorMessage = errorMessage,
-                        onRetry = {inventoryViewModel.fetchDevices()},
-                        onNavigateToAddDevice = { navController.navigate("addDeviceScreen") })
+                        onRetry = { inventoryViewModel.fetchDevices() },
+                        onNavigateToAddDevice = { navController.navigate("addDeviceScreen") },
+                        onDeviceClick = { device ->
+                            inventoryViewModel.selectDevice(device)
+                            navController.navigate("viewDeviceScreen")
+                        }
+                    )
                 }
 
                 composable("addDeviceScreen")
@@ -41,6 +47,16 @@ class MainActivity : ComponentActivity() {
                         },
                         onNavigateBack = { navController.popBackStack() }
                     )
+                }
+
+                composable("viewDeviceScreen")
+                {
+                    selectedDevice?.let { device ->
+                        viewDeviceScreen(
+                            device = device,
+                            onNavigateBack = { navController.popBackStack() }
+                        )
+                    }
                 }
             }
         }
