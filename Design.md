@@ -24,7 +24,7 @@ The app is an all in one hardware tracking app that monitors the health, cosmeti
 *   **In app diagnosis** - No diagnosis that requires hardware and tools
 # UI/UX & View Layer
 ## Wireframes
-![](https://t1500510000004110.p.clickup-attachments.com/t1500510000004110/b87ab0be-8cff-45d8-b9dd-c175359ae87f/image.png)
+<img width="2048" height="923" alt="Flow" src="https://github.com/Jayden-Wilson-01/Device-Manager/blob/main/Screenshots/Wireframes.png" />
 ## Orientation
 I’m choosing a vertical layout as most mobile apps use vertical layouts rather than a horizontal ones and as it brings the following UX benefits: 
 *   Better ergonomics (Thumb Zone)
@@ -42,7 +42,7 @@ As of 01/12/2026 a edit device screen hasn't been added to the app due to time c
 2. Device details screen
 3. Add device screen
 4. Delete device screen
-![](https://t1500510000004110.p.clickup-attachments.com/t1500510000004110/62107c0d-1955-4a2d-a9ba-f0c12908520e/image.png)
+<img width="2048" height="923" alt="Flow" src="https://github.com/Jayden-Wilson-01/Device-Manager/blob/main/Screenshots/Flow.png" />
 ## Compose UI Structure
 ### **Overview**
 The app will be using the following components:
@@ -62,7 +62,8 @@ All pages follow this form of structure
 2. App Contents
 3. Navigation Bar
 ### **Visuals**
-Here are visual wireframes, showing where components are used in the app. For a better look you can view [Figma](https://www.figma.com/design/pYPzFNHgUjdyXRTMHCkfR2/App-Wireframes?node-id=0-1&t=kYcpVoZBfun5Fdj4-1) or Github.![](https://t1500510000004110.p.clickup-attachments.com/t1500510000004110/2acb97e9-9fed-4c1f-8b2b-a63d1b871222/image.png)
+Here are visual wireframes, showing where components are used in the app. For a better look you can view [Figma](https://www.figma.com/design/pYPzFNHgUjdyXRTMHCkfR2/App-Wireframes?node-id=0-1&t=kYcpVoZBfun5Fdj4-1) or Github.
+<img width="2048" height="923" alt="Flow" src="https://github.com/Jayden-Wilson-01/Device-Manager/blob/main/Screenshots/Structure.png" />
 ## State Hoisting (AI Generated)
 State Hoisting is an architectural design pattern where a state variable is moved (hoisted) from a lower-level composable up to its parent to make the UI component stateless and reusable. (Google Gemini, 2026)
 # MVVM Architecture & State Management
