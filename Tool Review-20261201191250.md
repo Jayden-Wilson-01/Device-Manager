@@ -1,4 +1,0 @@
-# Tool Review
-
-Overall the tools used in the project were interesting to use. Kotlin itself is a solid programming language which is easy to use and work with. Jetpack Compose on the other hand I found extremely frustrating and overwhelming to use, here's why.
-I found that for even basic UI elements like textboxes that you need to include multiple lines of code just to be able to type in the textbox let alone saving the input for later uses. Not to mention the bloatware the semes to come with Jetpack compose. I would definitely say that there is a steep learning curve for jetpack compose and from my own personal experience it was frustrating enough to use that I'd like to stay away from it as much as possible. I used google Gemini where I struggled for additional understanding, sometimes it would struggle itself, but this could be caused by lazy prompts in some areas?
