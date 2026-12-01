@@ -29,6 +29,11 @@ interface FirebaseApiService {
         @Path("id") id: String
     ): Response<Unit>
 
+    @PUT(".json")
+    suspend fun updateAllDevices(
+        @Body devices: List<Device>
+    ): List<Device>
+
     companion object {
         // Replace with YOUR Realtime Database URL (must end with '/')
         private const val BASE_URL =

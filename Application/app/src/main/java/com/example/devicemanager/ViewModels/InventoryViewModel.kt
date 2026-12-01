@@ -1,7 +1,9 @@
 package com.example.devicemanager.viewModels
 
-import androidx.lifecycle.ViewModel
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.devicemanager.Data.DeviceStorage
 import com.example.devicemanager.Data.FirebaseApiService
 import com.example.devicemanager.Models.Device
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -12,8 +14,7 @@ import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.decodeFromJsonElement
 
-//AI Generated
-class InventoryViewModel : ViewModel() {
+class InventoryViewModel(application: Application) : AndroidViewModel(application) {
 
     private val api = FirebaseApiService.create()
 
@@ -26,6 +27,9 @@ class InventoryViewModel : ViewModel() {
     private val _errorMessage = MutableStateFlow<String?>(null)
     val errorMessage: StateFlow<String?> = _errorMessage.asStateFlow()
 
+    private val _isOffline = MutableStateFlow(false)
+    val isOffline: StateFlow<Boolean> = _isOffline.asStateFlow()
+
     private val _selectedDevice = MutableStateFlow<Device?>(null)
     val selectedDevice: StateFlow<Device?> = _selectedDevice.asStateFlow()
 
@@ -34,7 +38,16 @@ class InventoryViewModel : ViewModel() {
     }
 
     init {
+        // Load local cached devices immediately for fast/offline UI startup
+        loadLocalDevices()
         fetchDevices()
+    }
+
+    private fun loadLocalDevices() {
+        val localList = DeviceStorage.loadDevices(getApplication())
+        if (localList.isNotEmpty() && _devices.value.isEmpty()) {
+            _devices.value = localList
+        }
     }
 
     fun fetchDevices() {
@@ -42,16 +55,22 @@ class InventoryViewModel : ViewModel() {
             _isLoading.value = true
             _errorMessage.value = null
 
+            // Display cached local data while network request is pending
+            val localDevices = DeviceStorage.loadDevices(getApplication())
+            if (localDevices.isNotEmpty()) {
+                _devices.value = localDevices
+            }
+
             try {
                 val jsonElement = api.getDevicesJson()
-                val fetchedList = mutableListOf<Device>()
+                val remoteList = mutableListOf<Device>()
                 if (jsonElement != null) {
                     if (jsonElement is JsonArray) {
                         for (element in jsonElement) {
                             if (element is JsonObject) {
                                 try {
                                     val device = FirebaseApiService.json.decodeFromJsonElement<Device>(element)
-                                    fetchedList.add(device)
+                                    remoteList.add(device)
                                 } catch (_: Exception) {}
                             }
                         }
@@ -60,15 +79,29 @@ class InventoryViewModel : ViewModel() {
                             if (value is JsonObject) {
                                 try {
                                     val device = FirebaseApiService.json.decodeFromJsonElement<Device>(value)
-                                    fetchedList.add(device)
+                                    remoteList.add(device)
                                 } catch (_: Exception) {}
                             }
                         }
                     }
                 }
-                _devices.value = fetchedList
+
+                // When network request succeeds, update UI state and sync to local storage
+                _isOffline.value = false
+                _devices.value = remoteList
+                DeviceStorage.saveDevices(getApplication(), remoteList)
+
             } catch (e: Exception) {
-                _errorMessage.value = "Failed to load inventory: ${e.localizedMessage}"
+                // When offline, retain and display local storage
+                _isOffline.value = true
+                val cachedDevices = DeviceStorage.loadDevices(getApplication())
+                _devices.value = cachedDevices
+
+                if (cachedDevices.isEmpty()) {
+                    _errorMessage.value = "Offline mode: No cached inventory available."
+                } else {
+                    _errorMessage.value = "Working offline (cached data)"
+                }
             } finally {
                 _isLoading.value = false
             }
@@ -80,12 +113,20 @@ class InventoryViewModel : ViewModel() {
             _isLoading.value = true
             _errorMessage.value = null
 
+            // 1. Save to local storage immediately so device is usable offline
+            val updatedList = _devices.value + newDevice
+            _devices.value = updatedList
+            DeviceStorage.saveDevices(getApplication(), updatedList)
+
+            // 2. Sync new device to remote database if connected
             try {
                 val key = newDevice.id.ifEmpty { System.currentTimeMillis().toString() }
                 api.addDevice(id = key, device = newDevice)
-                fetchDevices()
+                _isOffline.value = false
             } catch (e: Exception) {
-                _errorMessage.value = "Failed to add device: ${e.localizedMessage}"
+                _isOffline.value = true
+                _errorMessage.value = "Device saved locally. Will sync when online."
+            } finally {
                 _isLoading.value = false
             }
         }
@@ -96,9 +137,21 @@ class InventoryViewModel : ViewModel() {
             _isLoading.value = true
             _errorMessage.value = null
 
+            // 1. Delete from local storage immediately so device is removed offline
+            val updatedList = _devices.value.filter { dev ->
+                if (deviceToDelete.id.isNotEmpty()) {
+                    dev.id != deviceToDelete.id
+                } else {
+                    dev != deviceToDelete
+                }
+            }
+            _devices.value = updatedList
+            DeviceStorage.saveDevices(getApplication(), updatedList)
+
+            // 2. Sync deletion to remote database if connected
             try {
-                // 1. Fetch current Firebase JSON to locate the exact key for this device
-                val jsonElement = api.getDevicesJson()
+                // Find key in remote database if possible or use ID
+                val jsonElement = try { api.getDevicesJson() } catch (_: Exception) { null }
                 var keyToDelete: String? = null
 
                 if (jsonElement is JsonArray) {
@@ -136,10 +189,28 @@ class InventoryViewModel : ViewModel() {
                     api.deleteDeviceById(keyToDelete)
                 }
 
-                // 2. Fetch updated inventory directly from database
+                _isOffline.value = false
+            } catch (e: Exception) {
+                _isOffline.value = true
+                _errorMessage.value = "Deleted locally. Will sync when online."
+            } finally {
+                _isLoading.value = false
+            }
+        }
+    }
+
+    fun syncData() {
+        viewModelScope.launch {
+            _isLoading.value = true
+            try {
+                val currentLocal = DeviceStorage.loadDevices(getApplication())
+                api.updateAllDevices(currentLocal)
+                _isOffline.value = false
                 fetchDevices()
             } catch (e: Exception) {
-                _errorMessage.value = "Failed to delete device: ${e.localizedMessage}"
+                _isOffline.value = true
+                _errorMessage.value = "Sync failed: ${e.localizedMessage}"
+            } finally {
                 _isLoading.value = false
             }
         }
