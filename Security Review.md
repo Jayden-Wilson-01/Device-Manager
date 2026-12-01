@@ -8,6 +8,7 @@ private const val BASE_URL = "https://devicemanager-8fa79-default-rtdb.europe-we
 ```
 
 **Risks**: The database is open to the public so anyone can change records directly. Individuals can even permanently delete records without authentication.
+
 **Mitigation**: Use authentication and only allow access to the database directly via firebase for admins.
 # Path Injection
 Device IDs provided by users are directly mapped into URL path parameters without sanitisation.\]
@@ -21,7 +22,8 @@ suspend fun deleteDeviceById(@Path("id") id: String)
 ```
 
 **Risks**: If a user enters a device ID containing path navigation sequences (e.g., ../other\_node or / characters), the HTTP request could manipulate or delete nodes outside the intended endpoint.
-**Mitigation**: Sanitize or validate [device.id](http://device.id) prior to executing API calls:
+
+**Mitigation**: Sanitize or validate device.id prior to executing API calls:
 # Hardcoded Endpoint Credentials
 The full firebase Database URL is hardcoded in source code.
 
@@ -30,4 +32,5 @@ private const val BASE_URL = "https://devicemanager-8fa79-default-rtdb.europe-we
 ```
 
 **Risks**: Static analysis tools or APK decompilers (e.g. jadx) can easily extract your database URL
-**Mitigation**: Move database URLs and API keys into [local.properties](http://local.properties) or BuildConfig:
+
+**Mitigation**: Move database URLs and API keys into local.properties or BuildConfig:
