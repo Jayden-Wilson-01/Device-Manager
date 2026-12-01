@@ -53,9 +53,9 @@ The app will be using the following components:
 *   TopBar
 *   Column (Stacked content that has a small number of items)
 *   LazyColumn (Stacked content that has (n) number of items)
+*   Row
 *   NavigationBar
 *   TextField
-*   Spinner
 *   Checkbox
 *   CustomCard (Containing data like text, buttons, etc)
 ### High level structure
@@ -71,13 +71,13 @@ Here are visual wireframes, showing where components are used in the app. For a 
 State Hoisting is an architectural design pattern where a state variable is moved (hoisted) from a lower-level composable up to its parent to make the UI component stateless and reusable. (Google Gemini, 2026)
 # MVVM Architecture & State Management
 ## MVVM & State
-My app will use a MVVM pattern, and will use ViewModels to manage UI state through the additonal use of StateFlow and MutableStateFlow to manage the switching of screens reactively and ViewModel will be used to prevent data loss.
+My app will use a MVVM pattern, to manage UI state through the additonal use of StateFlow and MutableStateFlow to manage the switching of screens reactively and ViewModel will be used to prevent data loss.
 ## Unidirectional Data Flow
 A Unidirectional Data Flow will be used in the app. Composable functions will read immutable state values exposed by the ViewModel. (e.g clicking a button) which triggers a lambda or event upwards to the ViewModel, like how state hoisting works.
 ## Data Layer & Repository
-The app will use a repository (source of truth) which will gather data from local storage (Room) and remote data from an external online database via REST API (fetching JSON data from a backend server). This ensures data is separate from the UI and provides the ability to include offline capabilities.
+The app will use a repository which will gather data from local storage and remote data from an external online database via REST API. This ensures data is separate from the UI and provides the ability to include offline capabilities.
 ## Room Entity & JSON
-Local data is handled by using Room JSON entities via the @entity annotation. MongoDB will be used where the app receives JSON from mongoDB via REST API and through HTTP.
+Local data is handled by using Room JSON entities via the @entity annotation. Firebase Databases will be used where the app receives JSON from Firebase Databases via REST API and through HTTP.
 # Navigation & Resilience
 The app will use Jetpack Navigation Compose to manage the navigation between the overview and other additional screens. Routes are defined by passing entity identifiers as navigation arguments to destination composables.
 The app handles errors gracefully by incorporating try-catch blocks around HTTP requests, REST API and other error prone functions. The app will also incorporate UI error messages for better UX.
