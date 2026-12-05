@@ -3,16 +3,16 @@ Developer: Jayden-James Wilson - 2608303
 App Title: Device Manager
 
 ## Design.md
-https://github.com/Jayden-Wilson-01/Device-Manager/blob/main/Design.md
+[https://github.com/Jayden-Wilson-01/Device-Manager/main/Design.md](https://github.com/Jayden-Wilson-01/Device-Manager/blob/main/design.md)
 
 ## Securtiy-review.md
-https://github.com/Jayden-Wilson-01/Device-Manager/blob/main/Security%20Review.md
+[https://github.com/Jayden-Wilson-01/Device-Manager/blob/main/Security%20Review.md](https://github.com/Jayden-Wilson-01/Device-Manager/blob/main/security-review.md)
 
 ## Tool-review.md
-https://github.com/Jayden-Wilson-01/Device-Manager/blob/main/Tool%20Review.md
+[https://github.com/Jayden-Wilson-01/Device-Manager/blob/main/Tool%20Review.md](https://github.com/Jayden-Wilson-01/Device-Manager/blob/main/tool-review.md)
 
 ## AI-Usage.md
-https://github.com/Jayden-Wilson-01/Device-Manager/blob/main/AI%20Usage.md
+[https://github.com/Jayden-Wilson-01/Device-Manager/blob/main/AI%20Usage.md](https://github.com/Jayden-Wilson-01/Device-Manager/blob/main/ai-usage.md)
 
 # AI Usage
 I acknowledge use of \[Google Gemini\] from \[[https://gemini.google.com](https://gemini.google.com/app?pli=1)\] to help me complete my assessment in the following ways:
