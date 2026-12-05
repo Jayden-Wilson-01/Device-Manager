@@ -31,7 +31,7 @@ class MainActivity : ComponentActivity() {
                     inventoryScreen(
                         devices = devices,
                         errorMessage = errorMessage,
-                        onRetry = { inventoryViewModel.fetchDevices() },
+                        onRetry = { inventoryViewModel.syncData() },
                         onNavigateToAddDevice = { navController.navigate("addDeviceScreen") },
                         onDeviceClick = { device ->
                             inventoryViewModel.selectDevice(device)

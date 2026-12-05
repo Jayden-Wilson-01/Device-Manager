@@ -104,15 +104,15 @@ fun inventoryScreen(
             }
         }
 
-        // Error message and retry button
-        if (errorMessage != null && devices.isEmpty()) {
+        // Error message and retry / sync button
+        if (errorMessage != null) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(text = errorMessage, color = Color.Red, modifier = Modifier.weight(1f))
-                Button(onClick = onRetry) { Text("Retry") }
+                Button(onClick = onRetry) { Text("Sync / Retry") }
             }
         }
 
