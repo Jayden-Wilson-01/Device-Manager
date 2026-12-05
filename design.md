@@ -8,12 +8,11 @@ The app is an all in one hardware tracking app that monitors the health, cosmeti
 *   **Cosmetic damage** \- Select the form of cosmetic damage (multiple choice): scratches, dents, cracks
 *   **Non-cosmetic damage** - Select the form of non-cosmetic malfunctions: battery health issues, power failure.
 ## Should Have
-*   **Overall device state** \- Automatically sets the devices state based on cosmetic and non-cosmetic issues. Ratings are: critical, bad, good, excellent
-*   **Multiple screens** - Navigate between: overview, inventory, device details, add device, edit device screens
+*   **Overall device state** \- Manually set the overall device state
+*   **Multiple screens** - Navigate between: Inventory, device details, add device
 *   **Inventory List** - Scrollable list of logged devices that utilize a **LazyColumn,** showing id, device name, overall state
-*   **Top (x) devices** - A filtered list showing the top 10 devices with an overall rating of critical or bad.
+*   **Top (x) devices** - A filtered list for types of overall state.
 *   **Database connection** - Connects to an online database to manage their devices
-*   **Alerts** \- Displays alerts to users when encountering internet connection issues or no devices match a filter
 ## Could Have
 *   **Offline mode** - Lets the user continue to work and use the app without an internet connection
 *   **Network sync** - Automatically syncs local changes to the cloud database when internet access is restored.
