@@ -3,6 +3,8 @@ Developer: Jayden-James Wilson - 2608303
 
 App Title: Device Manager
 
+Github: https://github.com/Jayden-Wilson-01/Device-Manager
+
 Demo Video (In case project doesn't work): https://youtu.be/JCEFaBHjuvg
 
 ## Design.md
