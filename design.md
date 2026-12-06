@@ -80,5 +80,3 @@ Local data is handled by using Room JSON entities via the @entity annotation. Fi
 # Navigation & Resilience
 The app will use Jetpack Navigation Compose to manage the navigation between the overview and other additional screens. Routes are defined by passing entity identifiers as navigation arguments to destination composables.
 The app handles errors gracefully by incorporating try-catch blocks around HTTP requests, REST API and other error prone functions. The app will also incorporate UI error messages for better UX.
-# References
-Google Gemini (2026) data hoisting section. Gemini response. Available at: [https://share.gemini.google/YofI6rdXFohm](https://share.gemini.google/YofI6rdXFohm) (Accessed: 01 December2026).
