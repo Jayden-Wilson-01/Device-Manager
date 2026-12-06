@@ -2,6 +2,7 @@
 
 ## Summary
 The app is an all in one hardware tracking app that monitors the health, cosmetic wear, and operational issues of hardware devices.
+The app is also for individuals who want to keep track of all their devices, where in a world recycling and reusing devices is a growing topic. The app is targeted to general consumers of all ages above 16, rather than corporate businesses. As the app should target a large demographic it needs to be easy to use and navigate.
 ## Must Have
 *   **Add and categorise hardware devices** - Assign **unique ID**, **device type**: laptop, phone, console, peripheral, printer, etc
 *   **Condition rating** - Interactive slider, dropdown or rating to allow users to choose condition of the device: New, Excellent, Good, Fair
